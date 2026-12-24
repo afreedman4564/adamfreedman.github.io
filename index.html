@@ -63,7 +63,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 24px;
+      gap: 10px 18px;
       flex-wrap: wrap;
     }
 
@@ -210,29 +210,35 @@
        HOW I THINK
        ========================= */
 
-    .philosophy {
-      max-width: 800px;
+    .philosophy h2 { max-width: 800px; }
+
+    .decision-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding: 0;
+      margin: 32px 0 0;
+      list-style: none;
+      counter-reset: step;
     }
 
-    .philosophy-lead {
-      font-size: 30px;
-      line-height: 1.3;
+    .decision-flow li {
+      background: white;
+      border-top: 2px solid #1F4E5F;
+      padding: 24px;
+      counter-increment: step;
+    }
+
+    .decision-flow li::before {
+      content: counter(step, decimal-leading-zero);
+      color: #1F4E5F;
       font-weight: 600;
-      margin-bottom: 30px;
+      letter-spacing: 2px;
+      font-size: 14px;
     }
 
-    .philosophy p {
-      font-size: 19px;
-      color: #4F5357;
-      margin-bottom: 20px;
-    }
-
-    .closing-line {
-      font-size: 21px;
-      font-weight: 600;
-      margin-top: 30px;
-    }
-
+    .decision-flow h3 { font-size: 22px; line-height: 1.25; margin: 14px 0 8px; }
+    .decision-flow p { font-size: 17px; color: #4F5357; margin: 0; }
 
     /* =========================
        WHAT I SOLVE
@@ -315,7 +321,7 @@
 
     .impact-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 25px;
     }
 
@@ -610,7 +616,18 @@
        MOBILE
        ========================= */
 
+    #roadmap { background: #173f4d; color: white; }
+    #roadmap .section-label { color: #b9dcdedb; }
+    #roadmap h2 { color: white; }
+    #roadmap .section-intro { margin-bottom: 30px; }
+    #roadmap .section-intro p, #roadmap .review { color: #e2eef0; }
+    #roadmap .decision-flow li { color: #171717; border-color: #92c7ca; }
+    #roadmap .decision-flow li::before { content: "YEAR " counter(step); }
+    #roadmap .review { font-size: 18px; max-width: 850px; margin: 28px 0 0; }
     @media (max-width: 800px) {
+      .site-nav { position: static; }
+      html { scroll-padding-top: 12px; }
+      .decision-flow { grid-template-columns: 1fr; }
 
       .nav-inner {
         min-height: auto;
@@ -696,10 +713,6 @@
         font-size: 26px;
       }
 
-      .philosophy-lead {
-        font-size: 26px;
-      }
-
       .solve-transfer {
         font-size: 25px !important;
       }
@@ -743,6 +756,8 @@
           Impact
         </a>
 
+        <a href="#roadmap">Roadmap</a>
+
         <a href="#transformation">
           Transformation
         </a>
@@ -758,6 +773,8 @@
         <a href="#education">
           Education
         </a>
+
+        <a href="resumeLoad.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
 
         <a href="#contact">
           Contact
@@ -812,6 +829,14 @@
             LinkedIn
           </a>
 
+          <a
+            class="contact-button"
+            href="resumeLoad.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+            Resume
+          </a>
+
         </div>
 
       </div>
@@ -848,23 +873,20 @@
         Better decisions don’t always require more analytics.
       </h2>
 
-      <div class="philosophy-lead">
-        Most operational performance problems are not data problems. They’re decision system design problems.
-      </div>
-
-      <p>
-        I start with the business problem, not the technology. I look at where decisions 
-        break down, what information is available, what constraints matter, and what tradeoffs leaders are making.
-      </p>
-
-      <p>
-        Sometimes the answer is an advanced model. Sometimes it’s a redesigned process. 
-        Sometimes it’s removing a step entirely.
-      </p>
-
-      <div class="closing-line">
-        The objective isn’t more analytics. It’s better decisions.
-      </div>
+      <ol class="decision-flow">
+        <li>
+          <h3>Define the decision</h3>
+          <p>Who needs to decide, and what outcome matters?</p>
+        </li>
+        <li>
+          <h3>Find the obstacle</h3>
+          <p>Is information missing, ownership unclear, or a step slowing things down?</p>
+        </li>
+        <li>
+          <h3>Choose the simplest fix</h3>
+          <p>Sometimes I build a model. Other times I restructure a team, clarify ownership, or remove a step.</p>
+        </li>
+      </ol>
 
     </div>
 
@@ -1047,13 +1069,13 @@
 
           <div class="impact-number">
 
-            600+
+            1,000+
 
           </div>
 
           <div class="impact-description">
 
-            Regulatory and procedural monitoring tests managed
+            Regulatory and procedural monitoring tests supported
 
           </div>
 
@@ -1069,19 +1091,19 @@
 
           <div class="impact-number">
 
-            500+
+            6,000+
 
           </div>
 
           <div class="impact-description">
 
-            Hours of monthly resource effort eliminated
+            Annualized hours of manual effort eliminated
 
           </div>
 
           <div class="impact-context">
 
-            Multiple leadership roles
+            Across multiple leadership roles
 
           </div>
 
@@ -1109,12 +1131,47 @@
 
         </div>
 
+        <div class="impact-item">
+          <div class="impact-number">56%</div>
+          <div class="impact-description">Reduction in risk reporting cycle time</div>
+          <div class="impact-context">From 27 to 12 days at American Express</div>
+        </div>
+
       </div>
 
     </div>
 
   </section>
 
+
+  <section id="roadmap" aria-labelledby="roadmap-title">
+    <div class="container">
+      <div class="section-label">How I Build Capabilities</div>
+      <div class="section-intro">
+        <h2 id="roadmap-title">A three-year roadmap for control analytics</h2>
+        <p>My team and our customers built this roadmap together. We asked what needed to change before more advanced analytics could help us make better decisions.</p>
+      </div>
+      <ol class="decision-flow">
+        <li>
+          <h3>Strengthen the foundation</h3>
+          <p>Trace how data moves through sampling and reporting, improve the data architecture,
+          and identify steps that take time without improving the result.</p>
+        </li>
+        <li>
+          <h3>Build for scale</h3>
+          <p>Use the improved architecture, revised team structure, and program management office
+          to standardize work and build tools that help teams diagnose performance issues.</p>
+        </li>
+        <li>
+          <h3>Apply advanced analytics</h3>
+          <p>Use machine learning and other advanced techniques to uncover patterns that help
+          teams decide where to focus their attention.</p>
+        </li>
+      </ol>
+      <p class="review"><strong>How we set priorities.</strong> We revisit the roadmap with customers,
+        discuss tradeoffs openly, and allocate resources where business needs are greatest.</p>
+    </div>
+  </section>
 
   <!-- =========================
        TRANSFORMATION IN ACTION
@@ -1147,11 +1204,11 @@
         </div>
 
         <h3>
-          Turning forecasting variability into a scalable decision capability with a machine learning foundation
+          Building a Machine Learning Center of Excellence
         </h3>
 
         <div class="case-subtitle">
-          From a focused proof of concept to an enterprise capability.
+          From a pilot in the UK and Mexico to seven functional domains across 23 markets.
         </div>
 
 
@@ -1165,8 +1222,8 @@
             </h4>
 
             <p>
-              Forecasting performance varied significantly across domains, creating inconsistent decisions and operational challenges.
-            </p>
+              Forecast quality varied across functional domains. We needed a way to test, deploy, and maintain
+              models that teams in different markets could use.</p>
 
           </div>
 
@@ -1178,9 +1235,9 @@
             </h4>
 
             <p>
-              I led a machine learning proof of concept across the UK and Mexico, 
-              focusing on an approach that could be deployed, evaluated, and maintained at scale.
-            </p>
+              I led the pilot and presented the business case at the SVP level, securing
+              <strong>$475K</strong>. I hired a four-person team, set up a program management office,
+              and defined how business partners would engage the team and how we would oversee the work.</p>
 
           </div>
 
@@ -1192,8 +1249,9 @@
             </h4>
 
             <p>
-              The success expanded into a Machine Learning Center of Excellence that deployed
-              <strong>43 models in its first 12 months.</strong>
+              In our first year, we deployed <strong>43 models</strong> and expanded into three additional
+              functional domains beyond my original remit. Within one domain, forecast accuracy improved
+              by 21% and planning cycle time decreased by seven days.
             </p>
 
           </div>
@@ -1260,8 +1318,8 @@
             </h4>
 
             <p>
-              <strong>Eliminated 35 hours of monthly effort</strong> in this process, one of several redesigns 
-              contributing to more than 500 hours of monthly effort reduction.
+              Removing that step saved <strong>35 hours each month.</strong> Across multiple leadership roles,
+              this and other improvements saved more than 6,000 hours of manual work on an annualized basis.
             </p>
 
           </div>
@@ -1368,8 +1426,9 @@
         </h2>
 
         <p>
-          I’ve led teams ranging from 2 to 30 across complex operating environments. My approach 
-          remains consistent: create clarity, earn trust, and build followership.
+          I’ve led global teams of up to 30. I make time for career coaching, giving people candid
+          feedback and sharing stories from my own experience to help them decide what they want
+          next and how to get there.
         </p>
 
       </div>
@@ -1416,6 +1475,15 @@
 
         </div>
 
+        <div class="lead-principle" style="grid-column: 1 / -1">
+          <h3>Career Corner</h3>
+          <p>
+            I created Career Corner to give my team a place to ask questions about their careers.
+            I answered candidly about how to find roles that fit their goals, show why they’re a strong
+            candidate, and build relationships with sponsors who can advocate for them.
+          </p>
+        </div>
+
       </div>
 
     </div>
@@ -1455,7 +1523,7 @@
         <div class="experience-header">
 
           <h3 class="experience-title">
-            Director, MIS Reporting &amp; Analytics — Control Management
+            Director, Risk Monitoring Analytics, MIS
           </h3>
 
           <div class="experience-date">
@@ -1466,8 +1534,16 @@
         </div>
 
         <p>
-          Lead reporting, control analytics, monitoring, and decision support activities 
-          across a global organization, including 600+ regulatory and procedural monitoring tests.
+          I lead a global team of 30 responsible for control analytics, risk reporting, key risk indicators,
+          and sampling frameworks supporting 1,000+ regulatory and procedural monitoring tests.
+          When tight deadlines led to customer escalations, I reorganized the team to protect delivery
+          commitments, ease workload pressure, and strengthen business continuity. Customer leaders
+          recognized the improvements.
+        </p>
+
+        <p style="margin-top: 1em;">
+          My team also redesigned and automated sampling, increasing the share of colleagues covered
+          from <strong>53% to 87%</strong> while shortening the sampling cycle by two days.
         </p>
 
       </div>
@@ -1478,7 +1554,7 @@
         <div class="experience-header">
 
           <h3 class="experience-title">
-            Director, Global Forecasting and Business Planning Leadership
+            Director, Forecasting, Global Capacity Contact Management
           </h3>
 
           <div class="experience-date">
@@ -1489,8 +1565,8 @@
         </div>
 
         <p>
-          Led global forecasting supporting $850M in annual OPEX and 55M annual demand units, 
-          with a focus on improving forecast quality and decision-making.
+          I led a global team of 12 in forecasting and machine learning. We forecast 55M demand units
+          annually to support planning for approximately $850M in annual operating expenses.
         </p>
 
       </div>
@@ -1512,10 +1588,31 @@
         </div>
 
         <p>
-          Built a Machine Learning Center of Excellence from scratch, deploying 43 models in its first 
-          12 months and establishing a scalable foundation for machine learning across multiple domains.
+          I built the Machine Learning Center of Excellence as a strategic initiative within Global Forecasting. We deployed 43 models
+          in the first 12 months and expanded our reach to seven functional domains across 23 markets.
         </p>
 
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <h3 class="experience-title">Senior Manager, Global Credit Administration/NEO</h3>
+          <div class="experience-date">American Express<br>2014–2017</div>
+        </div>
+        <p>I led annual planning and weekly reviews for Credit Operations and Subpoena Response,
+          bringing together input from risk management, legal counsel, and operations to set priorities.
+          A case management redesign reduced regulatory compliance failures by 8%.</p>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <h3 class="experience-title">Senior Manager/Manager, Global Collections/Third Party Management</h3>
+          <div class="experience-date">American Express<br>2007–2014</div>
+        </div>
+        <p>I oversaw seven collection agencies managing $750M in receivables and helped determine
+          how accounts were allocated among them. I led the rollout of an operational adherence
+          scorecard across the entire agency network. In Canada, I launched a collections channel
+          that increased legal recovery rates by 4 percentage points.</p>
       </div>
 
 
@@ -1545,7 +1642,7 @@
       <div class="education-card">
 
         <h3>
-          Master of Science in Analytics — Expected December 2026
+          Master of Science in Analytics
         </h3>
 
         <p>
@@ -1553,7 +1650,7 @@
         </p>
 
         <p>
-          Focus: Analytical Tools
+          Concentration: Analytical Tools
         </p>
 
       </div>
@@ -1561,7 +1658,7 @@
       <div class="education-card">
 
         <h3>
-          Data Science Bootcamp
+          Data Science &amp; Analytics Boot Camp
         </h3>
 
         <p>
@@ -1581,7 +1678,7 @@
         </p>
 
         <p>
-          Focus: Economics
+          Concentration: Economics
         </p>
 
       </div>
