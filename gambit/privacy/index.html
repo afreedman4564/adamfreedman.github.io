@@ -1,0 +1,111 @@
+!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gambit privacy policy | Adam Freedman</title><style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #171717;
+      background: #F7F7F5;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+
+    /* =========================
+       STICKY NAVIGATION
+       ========================= */
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 247, 245, 0.96);
+      border-bottom: 1px solid #D9DDDE;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .nav-brand {
+      color: #171717;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #4F5357;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #1F4E5F;
+    }
+
+
+        .eyebrow {
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1F4E5F;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 7vw, 78px);
+      line-height: 1.05;
+      margin: 0 0 24px;
+      letter-spacing: -2.5px;
+      font-weight: 700;
+    }
+
+
+main{padding:clamp(48px,8vw,105px) 0}a{color:#1F4E5F;text-underline-offset:4px}
+.lead{font-size:clamp(21px,2.6vw,31px);line-height:1.35;max-width:36ch;margin:0 0 36px}
+section{border-top:1px solid #D9DDDE;padding:26px 0;display:grid;grid-template-columns:1fr 2fr;gap:32px}
+h2,p{margin:0}h2{font-size:22px;line-height:1.35}section p{max-width:66ch;color:#40484c;font-size:17px}
+footer{padding:24px 0 48px;border-top:1px solid #D9DDDE}
+.card{background:#1F4E5F;color:white;padding:32px;border-radius:16px}
+.card .eyebrow{color:#cce1e3}.card p{margin-top:14px}.card strong{font-size:24px;line-height:1.3;display:block}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:8%;align-items:center;margin-bottom:64px}
+@media(max-width:740px){section,.hero{grid-template-columns:1fr;gap:16px}.nav-inner{gap:10px}.nav-links{gap:8px}.nav-links a{font-size:13px}.card{padding:24px}h1{font-size:44px}}
+</style></head>
+<body><nav class="site-nav"><div class="container nav-inner"><a class="nav-brand" href="https://adamfreedman.page/">Adam Freedman</a><div class="nav-links"><a href="../">Gambit home</a><a href="mailto:adam@adamfreedman.page">Contact</a></div></div></nav>
+<main class="container"><p class="eyebrow">Gambit · December 24, 2026</p><h1>Privacy policy</h1><p class="lead">How Gambit handles data when you connect Gmail or a personal Microsoft inbox.</p><section><h2>Account access</h2><p>Adam Freedman develops Gambit. When you connect an account, Google or Microsoft handles sign-in. Gambit receives your account address and authorization tokens. It uses Gmail metadata access or Microsoft basic mail and profile access to identify the mailbox and check unread messages.</p></section>
+<section><h2>Email data</h2><p>Gambit requests message identifiers, sender and subject headers, dates, unread status and labels or importance flags to prioritize messages and explain alerts. It does not request message bodies or attachments. Its mail permissions do not allow it to change or send mail.</p></section>
+<section><h2>Processing and sharing</h2><p>Gambit contacts Google or Microsoft to authorize access and retrieve data. The email checker applies rules on your Mac and sends selected sender and subject text to the local Ollama model for classification. It does not submit those headers to a web search or cloud AI service, sell them, use them for advertising or train AI models on them.</p></section>
+<section><h2>Storage and retention</h2><p>Gambit saves account addresses, app credentials and refresh tokens in the encrypted Personal vault until you disconnect. The encryption key is stored on the same Mac. The latest scan results are held in server memory until replaced, disconnected or the server stops. Checks continue while the server runs, even when the workspace is locked.</p></section>
+<section><h2>Disconnect and delete</h2><p>In Personal → Email, select Disconnect beside the account. This removes the saved connection and current report from Gambit. A running check may finish. Close or reload open tabs to clear displayed results. Backups may retain older vault copies. Disconnecting leaves the original mailbox unchanged.</p></section>
+<section><h2>Revoke permission</h2><p>You can also revoke access through <a href="https://myaccount.google.com/connections">Google Account connections</a> or <a href="https://account.live.com/consent/Manage">Microsoft account permissions</a>.</p></section>
+<section><h2>Google user data</h2><p>Gambit’s use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p></section>
+</main><footer class="container">Questions about Gambit? <a href="mailto:adam@adamfreedman.page">adam@adamfreedman.page</a></footer></body></html>
